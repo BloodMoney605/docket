@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Docket · reconocimiento local</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="docket-bg" class="docket-bg" aria-hidden="true">
+    <img class="docket-bg-photo" data-docket-layer="0" alt="" referrerpolicy="no-referrer">
+    <img class="docket-bg-photo" data-docket-layer="1" alt="" referrerpolicy="no-referrer">
+    <div class="docket-bg-shade"></div>
+  </div>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" id="brand" aria-label="Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="currentColor" stroke-width="1.6" opacity=".82"/>
+            <path d="M9 8h6c5.2 0 7.8 3.2 7.8 8S20.2 24 15 24H9V8Zm4 3.5v9h2.8c3.2 0 4.7-1.6 4.7-4.5s-1.5-4.5-4.7-4.5H13Z" fill="currentColor"/>
+            <circle cx="25" cy="8" r="1.8" fill="currentColor"/>
+            <circle cx="26" cy="16" r="1.4" fill="currentColor"/>
+            <circle cx="25" cy="24" r="1.8" fill="currentColor"/>
+            <path d="M25 8 26 16 25 24" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Docket</span>
+          <span class="brand-sub">OSINT local</span>
+        </span>
+      </a>
+
+      <button class="new-btn" id="new-investigation" type="button">
+        <span class="new-icon">+</span>
+        <span><strong>Nueva investigación</strong><small>detecta el objetivo y encadena módulos</small></span>
+      </button>
+
+      <nav id="nav" class="nav" aria-label="Navegación principal"></nav>
+
+      <div class="sidebar-foot">
+        <div class="health" id="health"><span class="dot"></span><span>Conectando…</span></div>
+        <button class="foot-btn" id="history-link" type="button">
+          <span aria-hidden="true">◷</span> Historial
+        </button>
+        <button class="foot-btn" id="settings-link" type="button">
+          <span aria-hidden="true">⚙</span> Configuración
+        </button>
+        <button class="foot-btn" id="theme-toggle" type="button" aria-pressed="false">
+          <span aria-hidden="true" id="theme-icon">☀</span> <span class="bg-label" id="theme-label">Tema claro</span>
+        </button>
+        <button class="foot-btn lang-toggle" id="lang-toggle" type="button" title="Switch to English" aria-label="Switch to English">
+          <span class="lang-option" data-lang-option="es">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#aa151b"/><rect y="4" width="24" height="8" fill="#f1bf00"/><circle cx="9" cy="8" r="2.3" fill="#aa151b"/><circle cx="8.4" cy="7.5" r=".7" fill="#f1bf00"/></svg>
+            <span id="lang-label" class="lang-code">ES</span>
+          </span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-option="en">
+            <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="5"/><path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" stroke-width="2"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="2"/></svg>
+            <span class="lang-code">EN</span>
+          </span>
+        </button>
+        <div class="version" id="version">v0.1.0</div>
+        <div class="malvinas" title="Argentina · Malvinas Argentinas">
+          <svg viewBox="0 0 30 20" aria-hidden="true">
+            <rect width="30" height="20" fill="#75aadb"/>
+            <rect y="6.67" width="30" height="6.66" fill="#fff"/>
+            <circle cx="15" cy="10" r="2.5" fill="#f6b40e"/>
+            <circle cx="15" cy="10" r=".8" fill="#85340a"/>
+            <path d="M15 8v4M13 10h4M13.3 8.3l3.4 3.4M16.7 8.3l-3.4 3.4" stroke="#85340a" stroke-width=".35"/>
+          </svg>
+          <img class="malvinas-logo" src="/static/assets/malvinas-argentinas.png" alt="Islas Malvinas Argentinas" title="Islas Malvinas Argentinas">
+          <span>Argentina · Malvinas Argentinas</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb" id="crumb">Investigación automática</div>
+        <input id="global-search" class="global-search" type="search" placeholder="Buscar en historial…" aria-label="Buscar en historial">
+        <div class="top-actions">
+          <span class="pill"><span class="dot"></span> 100% local</span>
+          <span class="pill pill-muted" id="module-count">— módulos</span>
+        </div>
+      </header>
+
+      <div id="update-banner" class="update-banner hidden" role="status"></div>
+
+      <section id="view-auto" class="view active" aria-labelledby="auto-title">
+        <div class="hero">
+          <div class="kicker">OSINT · fuentes abiertas · sin claves obligatorias</div>
+          <h1 id="auto-title">Un objetivo.<br><span>Todas las fuentes.</span></h1>
+          <p>Dominios, IPs, emails, teléfonos, usuarios, TLS, HTTP, Wayback y GitHub. El motor elige los módulos, ejecuta en paralelo y muestra cada resultado en vivo.</p>
+
+          <form id="auto-form" class="auto-form" autocomplete="off">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="auto-input" name="target" type="text" spellcheck="false" required
+                     aria-label="Objetivo de la investigación"
+                     placeholder="Dominio, IP, email, teléfono, usuario, nombre o URL.">
+            </div>
+            <label class="auto-toggle" title="Genera Google Dorks automáticamente">
+              <input id="auto-dorks" type="checkbox" checked>
+              <span>Dorks</span>
+            </label>
+            <select id="auto-mode" name="mode" aria-label="Profundidad">
+              <option value="full" selected>Completa</option>
+              <option value="fast">Rápida</option>
+            </select>
+            <button class="primary" id="auto-submit" type="submit">
+              Analizar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <div class="examples">
+            <span>Probar:</span>
+            <button type="button" data-example="example.com">dominio</button>
+            <button type="button" data-example="8.8.8.8">IP</button>
+            <button type="button" data-example="github">usuario</button>
+            <button type="button" data-example="torvalds/linux">repo + forks</button>
+            <button type="button" data-example="https://example.com">URL</button>
+            <button type="button" data-example="John Doe">nombre</button>
+          </div>
+        </div>
+
+        <div id="auto-progress" class="progress hidden" aria-live="polite"></div>
+        <div id="auto-summary" class="summary hidden"></div>
+        <div id="auto-results" class="feed"></div>
+        <div id="auto-empty" class="empty-state">
+          <div class="empty-glyph" aria-hidden="true">◎</div>
+          <p>Escribe un objetivo y Docket elegirá la cadena adecuada.</p>
+          <small>La modalidad completa añade subdominios, Wayback e inteligencia de IP.</small>
+        </div>
+      </section>
+
+      <section id="view-module" class="view" aria-labelledby="module-title">
+        <div class="module-head">
+          <div class="module-icon" id="module-icon" aria-hidden="true"></div>
+          <div>
+            <h1 id="module-title">Módulo</h1>
+            <p id="module-desc"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <form id="module-form" class="module-form" autocomplete="off"></form>
+          <div id="module-progress" class="progress hidden" aria-live="polite"></div>
+          <div id="module-summary" class="summary hidden"></div>
+          <div id="module-results" class="feed"></div>
+        </div>
+      </section>
+
+      <section id="view-history" class="view" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <h1 id="history-title">Historial</h1>
+            <p>Investigaciones guardadas en SQLite, en tu equipo.</p>
+          </div>
+          <button class="danger-btn" id="history-clear" type="button">Vaciar historial</button>
+        </div>
+
+        <form id="history-filters" class="filters">
+          <input name="q" type="search" placeholder="Buscar objetivo…" aria-label="Buscar objetivo">
+          <select name="type" aria-label="Tipo de objetivo">
+            <option value="">Todos los tipos</option>
+            <option value="domain">Dominio</option>
+            <option value="ip">IP</option>
+            <option value="email">Email</option>
+            <option value="url">URL</option>
+            <option value="username">Usuario</option>
+            <option value="github_repo">Repositorio</option>
+            <option value="text">Texto</option>
+          </select>
+          <select name="module" id="history-module" aria-label="Módulo">
+            <option value="">Todos los módulos</option>
+          </select>
+          <label class="date-field">Desde <input name="date_from" type="date"></label>
+          <label class="date-field">Hasta <input name="date_to" type="date"></label>
+          <button class="primary small" type="submit">Filtrar</button>
+        </form>
+
+        <div id="history-list" class="history-list"></div>
+        <div class="load-more"><button class="ghost-btn hidden" id="history-more" type="button">Cargar más</button></div>
+      </section>
+
+      <section id="view-settings" class="view" aria-labelledby="settings-title">
+        <div class="section-head">
+          <div>
+            <h1 id="settings-title">Configuración</h1>
+            <p>Valores de ejecución. Los secretos se leen solo de variables de entorno.</p>
+          </div>
+        </div>
+        <div id="settings-content" class="settings-grid"></div>
+        <div class="note-block">
+          <strong>Variables de entorno</strong>
+          <p>La configuración se define en <code>.env</code> o en el entorno. <code>GITHUB_TOKEN</code> es opcional y nunca se muestra. El servidor escucha solo en loopback salvo habilitación explícita con token.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Usa únicamente información pública y respeta los términos de cada servicio. Los resultados deben verificarse.
+      </footer>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <header class="modal-head">
+        <div>
+          <div class="modal-kicker" id="modal-kicker"></div>
+          <h2 id="modal-title">Detalle</h2>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-btn hidden" id="modal-copy" type="button">Copiar JSON</button>
+          <a class="ghost-btn hidden" id="modal-export-md" href="#" download>Markdown</a>
+          <a class="ghost-btn hidden" id="modal-export-json" href="#" download>JSON</a>
+          <a class="ghost-btn hidden" id="modal-export-csv" href="#" download>CSV</a>
+          <a class="ghost-btn hidden" id="modal-export-pdf" href="#" target="_blank" rel="noopener noreferrer">PDF</a>
+          <button class="icon-btn" id="modal-close" type="button" aria-label="Cerrar">✕</button>
+        </div>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/static/i18n.js"></script>
+  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/background.js"></script>
+</body>
+</html>

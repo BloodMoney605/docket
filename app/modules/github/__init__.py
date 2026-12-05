@@ -1,0 +1,5 @@
+"""Módulo GitHub."""
+
+from .module import run
+
+__all__ = ["run"]

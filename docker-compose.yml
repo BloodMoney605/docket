@@ -1,0 +1,24 @@
+services:
+  docket:
+    build: .
+    image: docket-osint:local
+    container_name: docket
+    ports:
+      # Solo loopback del host: no expongas el dashboard a Internet.
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - docket-data:/data
+    environment:
+      DOCKET_LOG_LEVEL: INFO
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+
+volumes:
+  docket-data:
