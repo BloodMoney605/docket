@@ -43,6 +43,7 @@ build/
 dist/
 ejecutable/*
 !ejecutable/LEEME.txt
+!ejecutable/Docket.exe
 *.egg-info/
 .eggs/
 
