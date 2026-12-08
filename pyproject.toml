@@ -19,6 +19,11 @@ keywords = [
     "rdap",
     "mcp",
     "ai-agents",
+    "threat-intelligence",
+    "information-gathering",
+    "local-first",
+    "dashboard",
+    "privacy",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

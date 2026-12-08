@@ -61,8 +61,9 @@ Docket
 
 Abrí <http://127.0.0.1:8765/>. El dashboard se sirve localmente; no se sube nada.
 
-> Hasta que se publique la primera release en PyPI, instalá desde el código:
-> `git clone https://github.com/BloodMoney605/docket.git && cd docket && python -m pip install -e .`
+> Hasta que la primera release esté en PyPI, instalá directo desde GitHub:
+> `pipx install "git+https://github.com/BloodMoney605/docket.git"`
+> O desde un clon: `git clone https://github.com/BloodMoney605/docket.git && cd docket && python -m pip install -e .`
 
 ### 2. Docker
 
