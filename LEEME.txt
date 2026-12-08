@@ -1,4 +1,4 @@
-Docket 2.0.0
+Docket 2.0.1
 ============
 
 Windows

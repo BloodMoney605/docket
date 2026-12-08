@@ -2,6 +2,15 @@
 
 # Changelog
 
+## [2.0.1] - 2026-12-08
+
+### Publicación y distribución
+
+- Docket se publica en PyPI como `docket-osint`.
+- Binarios de Linux y macOS en los releases, además del ZIP portable de Windows.
+- CI estable en macOS Intel; los binarios ya no se versionan en el repo.
+- Metadatos de PyPI, links del repositorio y documentación de instalación corregidos.
+
 ## [2.0.0] - 2026-11-29
 
 ### Relanzamiento como Docket

@@ -13,6 +13,7 @@ o dejá que tu agente de IA lo haga a través del servidor MCP incluido.
 [![license](https://img.shields.io/badge/license-MIT-42e0b0.svg)](https://github.com/BloodMoney605/docket/blob/main/LICENSE)
 [![python](https://img.shields.io/badge/python-3.10%2B-3775a9.svg)](https://github.com/BloodMoney605/docket/blob/main/pyproject.toml)
 [![MCP](https://img.shields.io/badge/MCP-server-42e0b0.svg)](https://github.com/BloodMoney605/docket/blob/main/docs/MCP.es.md)
+[![PyPI](https://img.shields.io/pypi/v/docket-osint.svg)](https://pypi.org/project/docket-osint/)
 
 [English](README.md) · [Español](README.es.md)
 
@@ -61,9 +62,8 @@ Docket
 
 Abrí <http://127.0.0.1:8765/>. El dashboard se sirve localmente; no se sube nada.
 
-> Hasta que la primera release esté en PyPI, instalá directo desde GitHub:
-> `pipx install "git+https://github.com/BloodMoney605/docket.git"`
-> O desde un clon: `git clone https://github.com/BloodMoney605/docket.git && cd docket && python -m pip install -e .`
+Docket ya está en PyPI. Instalalo con `pipx install docket-osint`.
+¿Preferís el código? `pipx install "git+https://github.com/BloodMoney605/docket.git"`.
 
 ### 2. Docker
 

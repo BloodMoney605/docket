@@ -4,14 +4,14 @@
 
 > **If extracting the ZIP leaves a folder called `docket-main`, you have the
 > wrong ZIP.** That is the source code and it does not include `Docket.exe`. The
-> correct ZIP is called `Docket-2.0.0-win64.zip`, weighs about 11 MB and extracts
+> correct ZIP is called `Docket-2.0.1-win64.zip`, weighs about 30 MB and extracts
 > `Docket.exe` directly, without a `docket-main` folder.
 
 ## Option A: portable ZIP (recommended)
 
 1. Open the release:
    <https://github.com/BloodMoney605/docket/releases/latest>
-2. Under **Assets**, click **`Docket-2.0.0-win64.zip`**.
+2. Under **Assets**, click **`Docket-2.0.1-win64.zip`**.
    - **Do not use "Code → Download ZIP"**: that ZIP downloads the source and
      **does not include `Docket.exe`**.
 3. Save the file in Downloads.
@@ -47,16 +47,16 @@ is not signed yet. Solutions:
 ## Option B: direct download
 
 - Portable ZIP:
-  <https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip>
+  <https://github.com/BloodMoney605/docket/releases/download/v2.0.1/Docket-2.0.1-win64.zip>
 - Standalone executable:
-  <https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket.exe>
+  <https://github.com/BloodMoney605/docket/releases/download/v2.0.1/Docket.exe>
 
 ## Option C: PowerShell
 
 ```powershell
 $dest = "$env:USERPROFILE\Downloads\Docket"
 New-Item -ItemType Directory -Force $dest | Out-Null
-Invoke-WebRequest "https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip" -OutFile "$env:TEMP\Docket.zip"
+Invoke-WebRequest "https://github.com/BloodMoney605/docket/releases/download/v2.0.1/Docket-2.0.1-win64.zip" -OutFile "$env:TEMP\Docket.zip"
 Expand-Archive "$env:TEMP\Docket.zip" -DestinationPath $dest -Force
 Unblock-File "$dest\Docket.exe"
 Start-Process "$dest\INICIAR-DOCKET.bat"

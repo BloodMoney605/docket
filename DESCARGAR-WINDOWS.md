@@ -4,14 +4,14 @@
 
 > **Si al extraer ves una carpeta llamada `Docket-main`, estás en el ZIP
 > equivocado.** Ese es el código fuente y no tiene `Docket.exe`. El ZIP correcto
-> se llama `Docket-2.0.0-win64.zip`, pesa unos 11 MB y al extraerlo deja
+> se llama `Docket-2.0.1-win64.zip`, pesa unos 30 MB y al extraerlo deja
 > `Docket.exe` directamente, sin carpeta `Docket-main`.
 
 ## Opción A: ZIP portable (recomendado)
 
 1. Abrí la release:
    <https://github.com/BloodMoney605/docket/releases/latest>
-2. En la sección **Assets**, hacé clic en **`Docket-2.0.0-win64.zip`**.
+2. En la sección **Assets**, hacé clic en **`Docket-2.0.1-win64.zip`**.
    - **No uses “Code → Download ZIP”**: ese ZIP baja el código fuente y **no
      incluye `Docket.exe`**.
 3. Guardá el archivo en Descargas.
@@ -48,16 +48,16 @@ todavía no está firmado. Soluciones:
 ## Opción B: descarga directa
 
 - ZIP portable:
-  <https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip>
+  <https://github.com/BloodMoney605/docket/releases/download/v2.0.1/Docket-2.0.1-win64.zip>
 - Ejecutable suelto:
-  <https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket.exe>
+  <https://github.com/BloodMoney605/docket/releases/download/v2.0.1/Docket.exe>
 
 ## Opción C: PowerShell
 
 ```powershell
 $dest = "$env:USERPROFILE\Downloads\Docket"
 New-Item -ItemType Directory -Force $dest | Out-Null
-Invoke-WebRequest "https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip" -OutFile "$env:TEMP\Docket.zip"
+Invoke-WebRequest "https://github.com/BloodMoney605/docket/releases/download/v2.0.1/Docket-2.0.1-win64.zip" -OutFile "$env:TEMP\Docket.zip"
 Expand-Archive "$env:TEMP\Docket.zip" -DestinationPath $dest -Force
 Unblock-File "$dest\Docket.exe"
 Start-Process "$dest\INICIAR-DOCKET.bat"

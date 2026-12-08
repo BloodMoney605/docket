@@ -1,4 +1,4 @@
-DOCKET 2.0.0 - WINDOWS
+DOCKET 2.0.1 - WINDOWS
 
 1. Ejecutá Docket.exe (no requiere Python).
 2. El código fuente completo está en las carpetas app/, docs/, tests/, etc.
