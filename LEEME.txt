@@ -30,7 +30,7 @@ El ejecutable del dashboard no incluye el servidor MCP. Para usarlo:
   docket-mcp --version
 
 Documentación:
-https://github.com/your-user/docket
+https://github.com/BloodMoney605/docket
 
 Notas
 -----

@@ -14,11 +14,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        include:
+          - os: windows-latest
+          - os: ubuntu-latest
+          - os: macos-15-intel
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: Instalar PyInstaller
@@ -26,10 +29,58 @@ jobs:
       - name: Instalar Docket
         run: python -m pip install -e .
       - name: Construir ejecutable
-        run: python -m PyInstaller --clean --noconfirm --distpath ejecutable Docket.spec
+        run: python -m PyInstaller --clean --noconfirm --distpath release Docket.spec
+      - name: Renombrar binario (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            mv release/Docket release/Docket-linux
+          else
+            mv release/Docket release/Docket-macos
+          fi
+      - name: Crear ZIP portable con los binarios en la raíz (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force portable | Out-Null
+          Copy-Item release\Docket.exe portable\
+          Copy-Item LEEME.txt portable\
+          Copy-Item README-WINDOWS.txt portable\
+          Copy-Item INICIAR-DOCKET.bat portable\
+          Compress-Archive -Path portable\* -DestinationPath "release\Docket-${{ github.ref_name }}-win64.zip" -Force
       - name: Subir artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Docket-${{ matrix.os }}
-          path: ejecutable/Docket*
+          path: release/Docket*
           if-no-files-found: error
+
+  release:
+    needs: binary
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Crear ZIP universal con los binarios en la raíz
+        run: |
+          mkdir -p universal
+          cp artifacts/Docket.exe universal/
+          cp artifacts/Docket-linux universal/
+          cp artifacts/Docket-macos universal/
+          cp LEEME.txt README-WINDOWS.txt INICIAR-DOCKET.bat universal/
+          cd universal
+          zip -r "../artifacts/Docket-${GITHUB_REF_NAME}-all.zip" .
+      - name: Listar archivos
+        run: ls -lh artifacts
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/Docket*
+          fail_on_unmatched_files: true

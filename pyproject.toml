@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "2.0.0"
 description = "Local-first OSINT workspace with a web dashboard and an MCP server for AI agents"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Docket contributors" }]
 keywords = [
     "osint",
@@ -24,7 +25,6 @@ classifiers = [
     "Environment :: Console",
     "Environment :: Web Environment",
     "Intended Audience :: Information Technology",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -46,11 +46,11 @@ docket = "app.__main__:main"
 docket-mcp = "app.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/your-user/docket"
-Repository = "https://github.com/your-user/docket"
-Issues = "https://github.com/your-user/docket/issues"
-Changelog = "https://github.com/your-user/docket/blob/main/CHANGELOG.md"
-Documentation = "https://github.com/your-user/docket/tree/main/docs"
+Homepage = "https://github.com/BloodMoney605/docket"
+Repository = "https://github.com/BloodMoney605/docket"
+Issues = "https://github.com/BloodMoney605/docket/issues"
+Changelog = "https://github.com/BloodMoney605/docket/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/BloodMoney605/docket/tree/main/docs"
 
 [tool.setuptools.packages.find]
 include = ["app*"]

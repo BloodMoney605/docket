@@ -38,12 +38,12 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Empaquetado: los binarios van como release, no al repo
+# Empaquetado: los binarios van como assets del release, no al repo.
+# El ZIP portable se arma con Docket.exe en la raíz.
 build/
 dist/
-ejecutable/*
-!ejecutable/LEEME.txt
-!ejecutable/Docket.exe
+release/
+portable/
 *.egg-info/
 .eggs/
 

@@ -55,7 +55,7 @@ pipx install "docket-osint[mcp]"
 Si trabajás desde el repositorio:
 
 ```bash
-git clone https://github.com/your-user/docket.git
+git clone https://github.com/BloodMoney605/docket.git
 cd docket
 python -m pip install -e ".[mcp]"
 ```

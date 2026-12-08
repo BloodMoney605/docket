@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="72" alt="Logo de Docket">
+<img src="https://raw.githubusercontent.com/BloodMoney605/docket/main/docs/assets/logo.svg" width="72" alt="Logo de Docket">
 
 # Docket
 
@@ -9,16 +9,16 @@
 Investigá dominios, IPs, emails, usuarios y GitHub desde un dashboard local,
 o dejá que tu agente de IA lo haga a través del servidor MCP incluido.
 
-[![tests](https://img.shields.io/badge/tests-242%20passing-42e0b0)](docs/TEST_REPORT.md)
-[![license](https://img.shields.io/badge/license-MIT-42e0b0.svg)](LICENSE)
-[![python](https://img.shields.io/badge/python-3.10%2B-3775a9.svg)](pyproject.toml)
-[![MCP](https://img.shields.io/badge/MCP-server-42e0b0.svg)](docs/MCP.es.md)
+[![tests](https://img.shields.io/badge/tests-242%20passing-42e0b0)](https://github.com/BloodMoney605/docket/blob/main/docs/TEST_REPORT.md)
+[![license](https://img.shields.io/badge/license-MIT-42e0b0.svg)](https://github.com/BloodMoney605/docket/blob/main/LICENSE)
+[![python](https://img.shields.io/badge/python-3.10%2B-3775a9.svg)](https://github.com/BloodMoney605/docket/blob/main/pyproject.toml)
+[![MCP](https://img.shields.io/badge/MCP-server-42e0b0.svg)](https://github.com/BloodMoney605/docket/blob/main/docs/MCP.es.md)
 
 [English](README.md) · [Español](README.es.md)
 
 </div>
 
-![Demo de Docket](docs/assets/demo.gif)
+![Demo de Docket](https://raw.githubusercontent.com/BloodMoney605/docket/main/docs/assets/demo.gif)
 
 ## ¿Por qué Docket?
 
@@ -62,7 +62,7 @@ Docket
 Abrí <http://127.0.0.1:8765/>. El dashboard se sirve localmente; no se sube nada.
 
 > Hasta que se publique la primera release en PyPI, instalá desde el código:
-> `git clone https://github.com/your-user/docket.git && cd docket && python -m pip install -e .`
+> `git clone https://github.com/BloodMoney605/docket.git && cd docket && python -m pip install -e .`
 
 ### 2. Docker
 
@@ -80,17 +80,20 @@ docker run --rm -p 127.0.0.1:8765:8765 -v docket-data:/data docket-osint
 El puerto se publica solo en `127.0.0.1` a propósito: el dashboard no tiene login
 y no está pensado para exponerse a Internet. Ver [Seguridad](#seguridad).
 
-### 3. Binario para Windows
+### 3. Binarios precompilados
 
-Descargá `Docket.exe` (o el ZIP portable) desde
-[Releases](https://github.com/your-user/docket/releases), descomprimilo y
-ejecutalo. No hace falta Python. El binario no está firmado, así que SmartScreen
-puede avisar la primera vez; ver [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).
+Descargá el ZIP portable desde
+[Releases](https://github.com/BloodMoney605/docket/releases). Dentro del ZIP,
+`Docket.exe` está en la raíz: descomprimilo y ejecutalo. No hace falta Python.
+Los binarios de Linux y macOS (`Docket-linux`, `Docket-macos`) se publican como
+assets sueltos, y un `Docket-<version>-all.zip` junta los tres binarios en la
+raíz. No están firmados, así que SmartScreen puede avisar la primera vez; ver
+[docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).
 
 ### 4. Desde el código
 
 ```bash
-git clone https://github.com/your-user/docket.git
+git clone https://github.com/BloodMoney605/docket.git
 cd docket
 python -m app
 ```

@@ -10,7 +10,7 @@
 ## Opción A: ZIP portable (recomendado)
 
 1. Abrí la release:
-   <https://github.com/your-user/docket/releases/latest>
+   <https://github.com/BloodMoney605/docket/releases/latest>
 2. En la sección **Assets**, hacé clic en **`Docket-2.0.0-win64.zip`**.
    - **No uses “Code → Download ZIP”**: ese ZIP baja el código fuente y **no
      incluye `Docket.exe`**.
@@ -18,15 +18,15 @@
 4. Clic derecho sobre el ZIP → **Extraer todo…** → **Extraer**.
 5. Abrí la carpeta extraída. Tenés que ver:
    - `Docket.exe`
-   - `Iniciar Docket.bat`
+   - `INICIAR-DOCKET.bat`
    - `LEEME.txt`
-6. Doble clic en **`Iniciar Docket.bat`** o en **`Docket.exe`**.
+6. Doble clic en **`INICIAR-DOCKET.bat`** o en **`Docket.exe`**.
    - **La ventana negra no es la app**: es el servidor. **No escribas ahí**;
      la app se usa en el navegador, en `http://127.0.0.1:8765/`.
    - **No cierres la ventana negra** mientras usás Docket. Si la cerrás, el
      servidor se apaga y el navegador deja de responder.
    - Para apagar Docket, usá `Ctrl+C` en esa ventana.
-   - Si se cierra sola, abrí `Iniciar Docket.bat`: la ventana queda abierta y
+   - Si se cierra sola, abrí `INICIAR-DOCKET.bat`: la ventana queda abierta y
      muestra el error. También podés revisar
      `%LOCALAPPDATA%\Docket\Docket.log`.
 7. Si aparece “Windows protegió tu PC”: **Más información → Ejecutar de todas
@@ -48,19 +48,19 @@ todavía no está firmado. Soluciones:
 ## Opción B: descarga directa
 
 - ZIP portable:
-  <https://github.com/your-user/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip>
+  <https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip>
 - Ejecutable suelto:
-  <https://github.com/your-user/docket/releases/download/v2.0.0/Docket.exe>
+  <https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket.exe>
 
 ## Opción C: PowerShell
 
 ```powershell
 $dest = "$env:USERPROFILE\Downloads\Docket"
 New-Item -ItemType Directory -Force $dest | Out-Null
-Invoke-WebRequest "https://github.com/your-user/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip" -OutFile "$env:TEMP\Docket.zip"
+Invoke-WebRequest "https://github.com/BloodMoney605/docket/releases/download/v2.0.0/Docket-2.0.0-win64.zip" -OutFile "$env:TEMP\Docket.zip"
 Expand-Archive "$env:TEMP\Docket.zip" -DestinationPath $dest -Force
 Unblock-File "$dest\Docket.exe"
-Start-Process "$dest\Iniciar Docket.bat"
+Start-Process "$dest\INICIAR-DOCKET.bat"
 ```
 
 Si Defender borra el `.exe`, aplicá el paso de **Historial de protección** de
@@ -71,8 +71,8 @@ arriba.
 Esto es solo si tenés Python 3.10 o superior:
 
 ```powershell
-git clone https://github.com/your-user/docket.git
-cd docket-osint
+git clone https://github.com/BloodMoney605/docket.git
+cd docket
 python -m app
 ```
 
