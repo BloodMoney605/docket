@@ -87,7 +87,8 @@ Descargá el ZIP portable desde
 `Docket.exe` está en la raíz: descomprimilo y ejecutalo. No hace falta Python.
 Los binarios de Linux y macOS (`Docket-linux`, `Docket-macos`) se publican como
 assets sueltos, y un `Docket-<version>-all.zip` junta los tres binarios en la
-raíz. No están firmados, así que SmartScreen puede avisar la primera vez; ver
+raíz. En Linux y macOS, ejecutá `chmod +x Docket-linux` (o `Docket-macos`)
+primero. No están firmados, así que SmartScreen puede avisar la primera vez; ver
 [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).
 
 ### 4. Desde el código

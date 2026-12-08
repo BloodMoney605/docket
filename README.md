@@ -90,7 +90,8 @@ Download the portable ZIP from
 `Docket.exe` sits at the root: unzip it and run it. Python is not required.
 Linux and macOS builds (`Docket-linux`, `Docket-macos`) are published as
 standalone release assets, and a `Docket-<version>-all.zip` bundles all three
-binaries at the root. The binaries are not code-signed, so SmartScreen may warn
+binaries at the root. On Linux and macOS, run `chmod +x Docket-linux` (or
+`Docket-macos`) first. The binaries are not code-signed, so SmartScreen may warn
 on first launch; see [docs/CODE_SIGNING.md](docs/CODE_SIGNING.en.md).
 
 ### 4. From source
